@@ -15,10 +15,11 @@
         # accounting
         'account_accountant',
         'account_batch_payment',
+        'account_iso20022',
         # sales, purchase, CRM
         'crm',
+        'partnership',
         'sale_management',
-        'sale_quotation_builder',
         'sale_subscription',
         'purchase',
         'point_of_sale',

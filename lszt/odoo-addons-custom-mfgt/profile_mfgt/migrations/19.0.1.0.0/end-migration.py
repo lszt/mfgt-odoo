@@ -62,6 +62,17 @@ def cleanup_orphans(env):
             cr.execute(f'ALTER TABLE "{env[model]._table}" DROP COLUMN IF EXISTS "{field}"')
 
 
+def remove_placeholder_assets(cr):
+    # ir.asset records without an xmlid (converted from old asset views)
+    # still load the placeholders' JS files; the uninstall does not remove
+    # them, and once the module is gone every page fails with
+    # "Unallowed to fetch files from addon web_widget_dropdown_dynamic"
+    for module in PLACEHOLDER_MODULES:
+        cr.execute("DELETE FROM ir_asset WHERE path LIKE %s", (f"/{module}/%",))
+        if cr.rowcount:
+            _logger.info("removed %s assets of %s", cr.rowcount, module)
+
+
 def mark_placeholders_for_removal(env):
     modules = env["ir.module.module"].search(
         [("name", "in", PLACEHOLDER_MODULES), ("state", "in", ("installed", "to upgrade"))]
@@ -74,4 +85,5 @@ def mark_placeholders_for_removal(env):
 def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
     cleanup_orphans(env)
+    remove_placeholder_assets(cr)
     mark_placeholders_for_removal(env)

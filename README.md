@@ -13,9 +13,15 @@ majors, 18/19/20, are supported). 20.0 is very new and most OCA modules
 are not ported yet; 19.0 has a mature OCA ecosystem and stays supported
 until 22.0 is released.
 
-Odoo Community has no direct 16 -> 19 upgrade, so the database has to
-go through OCA OpenUpgrade one major at a time: 16 -> 17 -> 18 -> 19.
-Run every step on a copy of the production database first.
+This is Odoo Enterprise, so the database is upgraded with Odoo's
+upgrade service (upgrade.odoo.com), which goes 16 -> 19 in one request.
+Request a test upgrade first and check it with this branch's modules
+before upgrading production.
+
+The upgrade service only migrates Odoo's own modules. The custom modules
+in lszt/ and the OCA modules are not migrated by it: their data has to
+survive through the modules' own migration scripts, or the modules have
+to be uninstalled (or replaced by a dummy) before the upgrade.
 
 Code changes done on this branch:
 

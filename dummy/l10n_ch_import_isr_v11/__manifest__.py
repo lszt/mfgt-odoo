@@ -2,7 +2,7 @@
 {
     'name' : 'MFGT Dummy Module',
     'author': 'Motorfluggruppe Thurgau MFGT',
-    'version': '16.0.1.1',
+    'version': '19.0.1.1',
     'website' : 'https://mfgt.ch',
     'category': 'Hidden/Dependency',
     'depends' : [

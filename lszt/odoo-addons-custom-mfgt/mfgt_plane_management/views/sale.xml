@@ -9,8 +9,8 @@
             <field name="arch" type="xml">
                 <xpath expr="//notebook" position="before">
                     <group>
-                        <field name="plane_id"/>
-                        <field name="plane_special_information" attrs="{'invisible': [('plane_id', '=', False)]}"/>
+                        <field name="plane_id" readonly="state != 'draft'" domain="[('owner_id', '=', partner_id)] if partner_id else []"/>
+                        <field name="plane_special_information" invisible="not plane_id"/>
                     </group>
                 </xpath>
             </field>

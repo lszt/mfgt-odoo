@@ -3,7 +3,7 @@
 
 {
     'name' : 'MFGT: ISO11649 QR invoice',
-    'version': '16.0.0.0',
+    'version': '19.0.0.0',
     'author': 'Motorfluggruppe Thurgau MFGT',
     'website' : 'http://mfgt.ch',
     'category': 'Hidden/Dependency',

@@ -10,14 +10,14 @@
                 <xpath expr="//notebook" position="inside">
                     <page string="Planes">
                         <field name="plane_ids">
-                            <tree>
+                            <list>
                                 <field name="name"/>
                                 <field name="registration"/>
                                 <field name="next_service"/>
                                 <field name="next_service_type"/>
                                 <field name="manufacturer"/>
                                 <field name="type"/>
-                            </tree>
+                            </list>
                         </field>
                     </page>
                 </xpath>

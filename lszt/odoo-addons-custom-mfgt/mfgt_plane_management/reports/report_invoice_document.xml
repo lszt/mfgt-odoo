@@ -30,10 +30,6 @@
                                     <td>Phone</td>
                                     <td style="border-left: 1px solid grey; padding-left: 10px;"><span t-field="plane.technical_contact_id.phone_company"/></td>
                                 </tr>
-                                <tr t-if="plane.technical_contact_id.mobile">
-                                    <td>Phone</td>
-                                    <td style="border-left: 1px solid grey; padding-left: 10px;"><span t-field="plane.technical_contact_id.mobile"/></td>
-                                </tr>
                                 <tr t-if="plane.technical_contact_id.email">
                                     <td>E-Mail</td>
                                     <td style="border-left: 1px solid grey; padding-left: 10px;"><span t-field="plane.technical_contact_id.email"/></td>

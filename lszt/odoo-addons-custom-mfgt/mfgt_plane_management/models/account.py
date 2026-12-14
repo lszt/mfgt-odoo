@@ -8,7 +8,7 @@ class AccountMove(models.Model):
     _inherit = 'account.move'
 
     sale_id = fields.Many2one('sale.order', compute='_select_sale_order', string='Sale Order', store=True)
-    plane_id = fields.Many2one('mfgt.plane.management', string='Plane', readonly=True, states={'draft': [('readonly', False)]})
+    plane_id = fields.Many2one('mfgt.plane.management', string='Plane')
 
     @api.depends('invoice_origin')
     def _select_sale_order(self):

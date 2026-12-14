@@ -77,5 +77,4 @@ class MFGTPlaneManagement(models.Model):
     technical_contact_phone = fields.Char(related='technical_contact_id.phone', string='Phone')
     technical_contact_phone_company = fields.Char(related='technical_contact_id.company_id.phone',
                                                   string='Phone Company')
-    technical_contact_mobile = fields.Char(related='technical_contact_id.mobile', string='mobile')
     technical_contact_email = fields.Char(related='technical_contact_id.email', string='Email')

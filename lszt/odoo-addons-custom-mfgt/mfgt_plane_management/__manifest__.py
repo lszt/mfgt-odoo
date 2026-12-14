@@ -3,7 +3,7 @@
 
 {
     'name': 'MFGT Plane Management',
-    'version': '16.0.1.0',
+    'version': '19.0.1.0',
     'website': 'https://mfgt.ch',
     'category': 'Sales',
     'description': """
@@ -24,7 +24,7 @@
     'installable': True,
     'auto_install': False,
     'assets': {
-        'web.assets_common': [
+        'web.report_assets_common': [
             'mfgt_plane_management/static/src/css/mfgt_report.css',
         ],
     }

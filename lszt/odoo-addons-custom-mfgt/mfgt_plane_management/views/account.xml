@@ -11,7 +11,7 @@
                 <xpath expr="//notebook" position="before">
                     <group>
                         <field name="sale_id"/>
-                        <field name="plane_id" attrs="{'invisible': [('sale_id', '!=', '')]}"/>
+                        <field name="plane_id" invisible="sale_id" readonly="state != 'draft'"/>
                     </group>
                 </xpath>
             </field>

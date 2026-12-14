@@ -7,6 +7,9 @@ from odoo import models
 class ResPartnerBank(models.Model):
     _inherit = 'res.partner.bank'
 
-    _sql_constraints = [
-        ('unique_number', '1=1', 'Account Number must be unique'),
-    ]
+    # replace base's unique(sanitized_acc_number, partner_id) with a no-op
+    # check, so the same account number can be stored more than once
+    _unique_number = models.Constraint(
+        'CHECK(true)',
+        'Account Number must be unique',
+    )

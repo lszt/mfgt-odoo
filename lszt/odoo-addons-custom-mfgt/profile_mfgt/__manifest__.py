@@ -2,7 +2,7 @@
 # this module contains the full copyright notices and license terms.
 {
     'name': 'Profile MFGT - Motorfluggruppe Thurgau',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'author': 'Motorfluggruppe Thurgau MFGT',
     'category': 'Hidden',
     'website': 'https://www.mfgt.ch/',

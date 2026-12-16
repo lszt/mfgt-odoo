@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_order_mcp_readonly,sale.order MCP read-only,sale.model_sale_order,group_mcp_readonly,1,0,0,0
+access_sale_order_line_mcp_readonly,sale.order.line MCP read-only,sale.model_sale_order_line,group_mcp_readonly,1,0,0,0

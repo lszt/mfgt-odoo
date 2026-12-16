@@ -1,6 +1,7 @@
 {
     'name': 'MFGT MCP read-only access',
-    'version': '16.0.1.0.0',
+    # No series prefix: the same module runs on 16.0 and 19.0.
+    'version': '1.0.0',
     'author': 'Motorfluggruppe Thurgau MFGT',
     'website': 'https://mfgt.ch',
     'category': 'Hidden',
@@ -12,20 +13,13 @@ server (lszt/infra, odoo-mcp/) reads Odoo with.
 
 * read-only access to sales orders and their lines; invoices come from
   "Accounting: Read-only", which the user gets as well
-* record rules that hide bank accounts, payments and HR data (incl. contracts) from members
+* record rules that hide bank accounts, payments and HR data from members
   of the group, so even the user's API key alone cannot read them
 
 Rules of a group only apply to its members: other users are not affected.
+Works on Odoo 16 and 19.
 """,
-    'depends': [
-        'account',
-        'sale',
-        'hr',
-        'hr_holidays',
-        'hr_attendance',
-        'hr_expense',
-        'hr_contract',
-    ],
+    'depends': ['account', 'sale', 'hr'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',

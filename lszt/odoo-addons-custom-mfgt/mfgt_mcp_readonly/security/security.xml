@@ -6,78 +6,8 @@
         <field name="comment">Only for the technical user behind the odoo-mcp server. Hides bank accounts, payments and HR data from its members.</field>
     </record>
 
-    <!-- Group rules of the same model are combined with OR, and only for
-         members of the group: a rule that matches nothing hides the whole
-         model from mcp-readonly without touching anyone else. -->
-
-    <record id="rule_mcp_readonly_res_partner_bank" model="ir.rule">
-        <field name="name">MCP read-only: no bank accounts</field>
-        <field name="model_id" ref="base.model_res_partner_bank"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_account_payment" model="ir.rule">
-        <field name="name">MCP read-only: no payments</field>
-        <field name="model_id" ref="account.model_account_payment"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_employee" model="ir.rule">
-        <field name="name">MCP read-only: no employees</field>
-        <field name="model_id" ref="hr.model_hr_employee"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_employee_public" model="ir.rule">
-        <field name="name">MCP read-only: no employees (public)</field>
-        <field name="model_id" ref="hr.model_hr_employee_public"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_contract" model="ir.rule">
-        <field name="name">MCP read-only: no employee contracts</field>
-        <field name="model_id" ref="hr_contract.model_hr_contract"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_leave" model="ir.rule">
-        <field name="name">MCP read-only: no time off</field>
-        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_leave_allocation" model="ir.rule">
-        <field name="name">MCP read-only: no time off allocations</field>
-        <field name="model_id" ref="hr_holidays.model_hr_leave_allocation"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_attendance" model="ir.rule">
-        <field name="name">MCP read-only: no attendances</field>
-        <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_expense" model="ir.rule">
-        <field name="name">MCP read-only: no expenses</field>
-        <field name="model_id" ref="hr_expense.model_hr_expense"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
-
-    <record id="rule_mcp_readonly_hr_expense_sheet" model="ir.rule">
-        <field name="name">MCP read-only: no expense reports</field>
-        <field name="model_id" ref="hr_expense.model_hr_expense_sheet"/>
-        <field name="groups" eval="[(4, ref('group_mcp_readonly'))]"/>
-        <field name="domain_force">[(0, '=', 1)]</field>
-    </record>
+    <!-- Rules that hide bank accounts, payments and HR data: created for
+         the models this Odoo version has, see models/res_groups.py. -->
+    <function model="res.groups" name="_mcp_readonly_hide_models"/>
 
 </odoo>

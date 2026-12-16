@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="group_mcp_readonly" model="res.groups">
+        <field name="name">MCP read-only</field>
+        <field name="comment">Only for the technical user behind the odoo-mcp server. Hides bank accounts, payments and HR data from its members.</field>
+    </record>
+
+    <!-- Rules that hide bank accounts, payments and HR data: created for
+         the models this Odoo version has, see models/res_groups.py. -->
+    <function model="res.groups" name="_mcp_readonly_hide_models"/>
+
+</odoo>

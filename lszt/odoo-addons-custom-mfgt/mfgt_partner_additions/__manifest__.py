@@ -3,7 +3,7 @@
 
 {
     'name' : 'MFGT Partner Enhancement',
-    'version': '19.0.1.0',
+    'version': '19.0.1.1',
     'author': 'Motorfluggruppe Thurgau MFGT',
     'website' : 'https://mfgt.ch',
     'category': 'Sales',

@@ -8,11 +8,23 @@
             <field name="model">res.partner</field>
             <field name="inherit_id" ref="base.view_partner_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='phone']" position="after">
-                    <field name="phone_company" widget="phone"/>
+                <!-- Odoo 19 shows email and phone as rows with an icon and no
+                     label: add ours as rows of the same kind. -->
+                <xpath expr="//field[@name='email']/.." position="after">
+                    <div class="d-flex align-items-baseline w-md-50">
+                        <i class="fa fa-fw me-1 fa-envelope-o text-primary" title="Email 2"/>
+                        <field name="email2" class="w-100" widget="email" placeholder="Email 2"/>
+                    </div>
                 </xpath>
-                <xpath expr="//field[@name='email']" position="after">
-                    <field name="email2" widget="email"/>
+                <xpath expr="//field[@name='phone']/.." position="after">
+                    <div class="d-flex align-items-baseline w-md-50">
+                        <i class="fa fa-fw me-1 fa-mobile text-primary" title="Mobile"/>
+                        <field name="mobile" class="w-100" widget="phone" placeholder="Mobile"/>
+                    </div>
+                    <div class="d-flex align-items-baseline w-md-50">
+                        <i class="fa fa-fw me-1 fa-building-o text-primary" title="Company Phone"/>
+                        <field name="phone_company" class="w-100" widget="phone" placeholder="Company Phone"/>
+                    </div>
                 </xpath>
                 <notebook position="inside">
                     <page string="MFGT">

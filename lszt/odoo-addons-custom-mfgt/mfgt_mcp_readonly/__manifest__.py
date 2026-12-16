@@ -1,6 +1,7 @@
 {
     'name': 'MFGT MCP read-only access',
-    'version': '19.0.1.0.0',
+    # No series prefix: the same module runs on 16.0 and 19.0.
+    'version': '1.0.0',
     'author': 'Motorfluggruppe Thurgau MFGT',
     'website': 'https://mfgt.ch',
     'category': 'Hidden',
@@ -16,15 +17,9 @@ server (lszt/infra, odoo-mcp/) reads Odoo with.
   of the group, so even the user's API key alone cannot read them
 
 Rules of a group only apply to its members: other users are not affected.
+Works on Odoo 16 and 19.
 """,
-    'depends': [
-        'account',
-        'sale',
-        'hr',
-        'hr_holidays',
-        'hr_attendance',
-        'hr_expense',
-    ],
+    'depends': ['account', 'sale', 'hr'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
